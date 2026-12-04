@@ -45,4 +45,4 @@ footer{margin-top:auto;padding-top:24px;text-align:center;font-size:15px;color:v
 var t=document.getElementById("t"),i=document.getElementById("i"),r=document.getElementById("r");
 function ops(s,o){s.innerHTML="";Object.keys(o).forEach(function(k){s.add(new Option(k,k))})}
 function ver(){var v=D[t.value][i.value],tp=t.value==="Temperos";r.innerHTML="<p><b>"+(tp?"Combina com":"Temperos")+"</b><br>"+v[0]+"</p><p><b>"+(tp?"Dica":t.value==="Saladas"?"Acompanha bem":"Salada")+"</b><br>"+v[1]+"</p>"}
-ops(t,D);ops(i,D[t.value]);ver();t.onchange=function(){ops(i,D[t.value]);ver()};i.onchange=ver;})();</script></body></html>
+ops(t,D);ops(i,D[t.value]);ver();t.onchange=function(){ops(i,D[t.value]);ver()};i.onchange=ver;})();</script><script src="topo.js"></script></body></html>

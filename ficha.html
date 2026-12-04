@@ -119,4 +119,4 @@ $("rs").onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=n
  r.onload=function(){try{var j=JSON.parse(r.result);if(!j||!Array.isArray(j.pac))throw 0;if(confirm("Substituir as fichas deste aparelho pelas do backup ("+j.pac.length+" pacientes)?")){D=j;save();abre(null)}}catch(e){alert("Este arquivo não parece ser um backup de fichas.")}$("rs").value=""};r.readAsText(f)};
 load();lista();
 })();
-</script></body></html>
+</script><script src="topo.js"></script></body></html>

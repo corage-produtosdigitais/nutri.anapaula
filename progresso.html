@@ -47,4 +47,4 @@ var r={g:Object.keys(d).filter(function(k){return d[k]}).length,p:Object.keys(c)
 $("res").innerHTML="Desafio: <b>"+r.g+" de 28</b> gestos<br>Pratos feitos: <b>"+r.p+"</b><br>Compras: <b>"+r.c+" de "+r.t+"</b><br>À mesa hoje: <b>"+r.m+" de 5</b>";
 var a=j("acesso_anapaula");if(a.n)$("n").value=a.n;
 $("go").onclick=function(){var n=$("n").value.trim();if(!n||!$("ok").checked){alert("Escreva o nome e marque a autorização.");return}r.n=n;r.msg=$("m").value.trim().slice(0,300);r.d=Date.now();
-var u=new URL("painel.html",location.href).href+"#pr="+encodeURIComponent(JSON.stringify(r));location.href="https://wa.me/5511970547136?text="+encodeURIComponent("Meu progresso no app:\n"+u)};})();</script></body></html>
+var u=new URL("painel.html",location.href).href+"#pr="+encodeURIComponent(JSON.stringify(r));location.href="https://wa.me/5511970547136?text="+encodeURIComponent("Meu progresso no app:\n"+u)};})();</script><script src="topo.js"></script></body></html>

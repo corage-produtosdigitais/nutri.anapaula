@@ -120,4 +120,4 @@ document.getElementById("sh").onclick=function(){blob(function(b){var f=new File
 document.getElementById("cp").onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(lg.textContent):Promise.reject()).then(function(){b.textContent="Copiado!"},function(){b.textContent="Selecione e copie o texto acima"});setTimeout(function(){b.textContent="Copiar a legenda"},2000)};
 draw();
 })();
-</script></body></html>
+</script><script src="topo.js"></script></body></html>

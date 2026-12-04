@@ -67,4 +67,4 @@ $("env").onclick=function(){var x={n:$("n").value.trim(),w:$("w").value.replace(
  var url=new URL("compras.html",location.href).href+"#l="+encodeURIComponent(JSON.stringify({n:x.n,i:x.i.split("\n").map(function(t){return t.trim()}).filter(Boolean)}));
  var w=x.w.length<=11?"55"+x.w:x.w;location.href="https://wa.me/"+w+"?text="+encodeURIComponent("Oi, "+x.n+"! Sua lista de compras está aqui:\n"+url)};
 $("del").onclick=function(){var k=+$("p").value;if(k>=0&&confirm("Apagar este paciente?")){L.splice(k,1);save();opts(-1)}};
-opts(-1);})();</script></body></html>
+opts(-1);})();</script><script src="topo.js"></script></body></html>
