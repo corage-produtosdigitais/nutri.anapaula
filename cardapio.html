@@ -54,6 +54,7 @@ footer{margin-top:auto;padding-top:24px;text-align:center;font-size:15px;color:v
 <p class="aviso">Sugestão geral de rotina, sem quantidades e sem prescrição. Cada pessoa tem necessidades diferentes: só uma nutricionista pode montar o plano certo para você. Temperos, azeite e sal: use o que já tem em casa.</p>
 <footer>Corage produtos digitais, direitos reservados.<br>Desenvolvido por @eve.imagememarca<br>Nutrindo Vidas</footer>
 </main>
+<script src="festa.js"></script>
 <script>
 (function(){
 var CONFIG={nutri:"Dra. Ana Paula",whats:"5511970547136"};
@@ -83,7 +84,7 @@ function renderDia(){
  var t="";for(var d=0;d<7;d++)t+='<button data-d="'+d+'" class="'+(d===sel?"on":"")+'">'+DIAS[d]+'</button>';
  document.getElementById("tabs").innerHTML=t;
  document.getElementById("dia").textContent=NOMES[sel];
- var h="";for(var i=0;i<4;i++)h+='<div class="mc"><small>'+REF[i]+'</small>'+esc(M[sel][i][0])+'</div>';
+ var h="";for(var i=0;i<4;i++)h+='<div class="mc"><small>'+REF[i]+'</small>'+esc(M[sel][i][0])+'<label class="chk" style="margin:10px 0 0"><input type="checkbox" data-r="'+sel+"_"+i+'"'+(have["p"+sel+"_"+i]?" checked":"")+'><span>Fiz este prato</span></label></div>';
  document.getElementById("refs").innerHTML=h;
 }
 function lista(){var out={};for(var d=0;d<7;d++)for(var i=0;i<4;i++)M[d][i][1].forEach(function(x){out[x]=1});
@@ -101,6 +102,7 @@ document.getElementById("tabs").onclick=function(e){var b=e.target.closest("butt
 document.getElementById("vl").onclick=function(){var l=document.getElementById("lista");var show=l.style.display==="none";l.style.display=show?"block":"none";this.textContent=show?"Esconder a lista de compras":"Ver a lista de compras da semana";if(show){renderLista();l.scrollIntoView({behavior:"smooth"})}};
 document.getElementById("itens").onchange=function(e){var i=e.target;if(i.type!=="checkbox")return;have[i.getAttribute("data-x")]=i.checked;save();renderLista()};
 document.getElementById("pers").href="https://wa.me/"+CONFIG.whats+"?text="+encodeURIComponent("Oi, "+CONFIG.nutri+"! Vi o cardápio da semana e quero um personalizado para mim.");
+document.getElementById("refs").onchange=function(e){var k=e.target.getAttribute("data-r");if(k){have["p"+k]=e.target.checked;save()}};
 renderDia();
 })();
 </script></body></html>

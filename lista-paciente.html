@@ -1,0 +1,70 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Lista por paciente · Dra. Ana Paula</title>
+<style>.orna{display:flex;justify-content:center;align-items:center;gap:8px;margin:6px 0 10px}.orna svg{display:block}:root{--c:#B9581C;--c2:#FBE6D2;--bg:#FAF4EE;--ink:#3A2A22;--soft:#7A6A60;--line:#E6D6CA;--deep:#2F5D54}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:560px;margin:0 auto;padding:22px 18px 40px;min-height:100vh;display:flex;flex-direction:column}
+h1{font:italic 400 30px/1.2 Georgia,serif;margin:10px 0 12px;color:var(--deep)}
+h2{font:400 21px/1.3 Georgia,serif;margin:18px 0 10px;color:var(--deep)}
+p{margin:0 0 14px}.sub{color:var(--soft)}
+.top{font:italic 17px Georgia,serif;color:var(--deep);text-align:center;margin:0 0 6px}
+.btn{display:block;width:100%;min-height:58px;border-radius:16px;border:0;background:var(--c);color:#fff;font-weight:500;font-size:18px;font-family:inherit;cursor:pointer;margin-top:10px;text-align:center;text-decoration:none;padding:16px}
+.btn.sec{background:#fff;color:var(--c);border:1.5px solid var(--c)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 16px}
+.card b{color:var(--deep)}b,strong{font-weight:500}
+input,select,textarea{width:100%;font:inherit;font-size:19px;padding:14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);margin:0 0 12px}
+label{display:block;font-weight:500;margin:0 0 6px}
+.aviso{font-size:15px;color:var(--soft);margin-top:14px}
+.back{display:inline-block;color:var(--soft);font-size:17px;padding:8px 0;text-decoration:none}
+footer{margin-top:auto;padding-top:24px;text-align:center;font-size:15px;color:var(--soft)}
+.tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0 0 14px}
+.tabs button{min-height:54px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);font:700 16px system-ui,sans-serif;cursor:pointer;padding:4px 0}
+.tabs button.on{background:var(--c);border-color:var(--c);color:#fff}
+.tabs button.ok{border-color:var(--deep);color:var(--deep)}
+.tabs button.on.ok{color:#fff}
+.mc{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 10px}
+.mc small{display:block;color:var(--soft);font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.chk{font-weight:400;display:flex;gap:12px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 10px;font-size:19px;cursor:pointer}
+.chk input{width:28px;height:28px;margin:0;flex:none;accent-color:#2F5D54}
+.bar{height:14px;background:var(--c2);border-radius:99px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--deep);width:0;transition:width .3s}
+.big{font:italic 400 46px Georgia,serif;color:var(--deep);margin:0}
+.btn.ghost{background:transparent;color:var(--soft);border:0;min-height:44px;font-weight:600;font-size:16px}
+</style></head><body><script>(function(){var K="gate_anapaula_ok",SALT="nv-anapaula-2026",HASH="11e46045863c99ddd0c6ccea2ce78e21f7d6b85bbe8519b037f4d295522ec9b8";
+try{if(sessionStorage.getItem(K)==="1")return}catch(e){}
+var st=document.createElement("style");st.textContent="main{display:none!important}";document.head.appendChild(st);
+var d=document.createElement("div");d.style.cssText="position:fixed;left:0;top:0;right:0;bottom:0;background:#FAF4EE;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px";
+d.innerHTML='<div style="max-width:360px;width:100%;text-align:center;font:18px/1.55 system-ui,-apple-system,sans-serif;color:#3A2A22"><p style="font:italic 400 28px Georgia,serif;color:#2F5D54;margin:0 0 8px">Área da Dra. Ana Paula</p><p style="color:#7A6A60;margin:0 0 14px">Digite a senha para entrar.</p><input id="gpw" type="password" autocomplete="off" style="width:100%;font:inherit;font-size:19px;padding:14px;border:2px solid #E6D6CA;border-radius:14px;margin:0 0 10px"><button id="gbt" type="button" style="width:100%;min-height:56px;border:0;border-radius:16px;background:#9A6240;color:#fff;font:700 19px system-ui;cursor:pointer">Entrar</button><p id="gerr" style="color:#9b3b3b;font-size:16px;margin:10px 0 0"></p></div>';
+document.body.appendChild(d);
+function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("")}
+function chk(pw){var e=new TextEncoder();return crypto.subtle.importKey("raw",e.encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){return crypto.subtle.deriveBits({name:"PBKDF2",salt:e.encode(SALT),iterations:150000,hash:"SHA-256"},k,256)}).then(function(b){return hex(b)===HASH})}
+function go(){var v=document.getElementById("gpw").value;document.getElementById("gerr").textContent="";
+ if(!(window.crypto&&crypto.subtle)){document.getElementById("gerr").textContent="Abra este endereço no Safari ou no Chrome.";return}
+ chk(v).then(function(ok){if(ok){try{sessionStorage.setItem(K,"1")}catch(e){}st.remove();d.remove()}else{document.getElementById("gerr").textContent="Senha incorreta."}})}
+document.getElementById("gbt").onclick=go;document.getElementById("gpw").onkeydown=function(e){if(e.key==="Enter")go()};
+})();</script><main><svg width="0" height="0" style="position:absolute"><defs><path id="lf" d="M0 0C3-3.6 8-4.4 12-3C8.4 0.8 3.4 2.2 0 0Z"/>
+<symbol id="folha" viewBox="0 0 40 40"><g fill="none" stroke="#2F5D54" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 39C20 30 20.5 20 21 12"/>
+<use href="#lf" transform="translate(20.2 31) rotate(-150) scale(.95)"/><use href="#lf" transform="translate(20.2 31) rotate(-32) scale(.95)"/>
+<use href="#lf" transform="translate(20.5 23) rotate(-148) scale(.9)"/><use href="#lf" transform="translate(20.5 23) rotate(-34) scale(.9)"/>
+<use href="#lf" transform="translate(20.8 16) rotate(-145) scale(.75)"/><use href="#lf" transform="translate(20.8 16) rotate(-37) scale(.75)"/>
+<use href="#lf" transform="translate(21 12) rotate(-88) scale(.8)"/></g></symbol>
+<symbol id="laranja" viewBox="0 0 40 40"><circle cx="20" cy="23" r="13" fill="#E08A3C"/><circle cx="20" cy="23" r="10" fill="none" stroke="#F6B572" stroke-width="1.5"/><path d="M20 23V13M20 23l8-4M20 23l8 4M20 23l-8-4M20 23l-8 4M20 23v10" stroke="#F6B572" stroke-width="1.2"/><g fill="none" stroke="#2F5D54" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10.5C20 8 20.5 6.5 21.5 5"/><path d="M21 7C23 3.8 27.5 3.2 30 4.6C27.5 7.6 23.5 8.2 21 7Z"/><path d="M21 7C20 4 17 2.8 14.5 3.6C15.4 6.4 18.4 7.6 21 7Z"/></g></symbol></defs></svg>
+<a class="back" href="index.html">← Voltar</a>
+<p class="top">Dra. Ana Paula · Nutricionista</p>
+<h1>Lista por paciente</h1>
+<label for="p">Paciente</label><select id="p"></select>
+<label for="n">Nome</label><input id="n"><label for="w">WhatsApp com DDD</label><input id="w" inputmode="tel">
+<label for="i">Itens (um por linha)</label><textarea id="i" rows="9"></textarea>
+<button class="btn" id="env">Salvar e enviar pelo WhatsApp</button><button class="btn ghost" id="del">Apagar paciente</button>
+<p class="aviso">Os pacientes ficam salvos só neste celular. Para atualizar, escolha o nome, mude os itens e envie de novo.</p>
+<footer>Corage produtos digitais, direitos reservados.<br>Desenvolvido por @eve.imagememarca<br>Nutrindo Vidas</footer></main><script src="festa.js"></script><script>(function(){var K="listas_pacientes_anapaula",L=[],$=function(i){return document.getElementById(i)};
+try{L=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}}
+function opts(sel){var p=$("p");p.innerHTML="";p.add(new Option("+ Paciente novo","-1"));L.forEach(function(x,i){p.add(new Option(x.n,i))});p.value=sel;fill()}
+function fill(){var x=L[+$("p").value]||{n:"",w:"",i:""};$("n").value=x.n;$("w").value=x.w;$("i").value=x.i}
+$("p").onchange=fill;
+$("env").onclick=function(){var x={n:$("n").value.trim(),w:$("w").value.replace(/\D/g,""),i:$("i").value.trim()};
+ if(!x.n||!x.i){alert("Preencha o nome e os itens.");return}if(x.w.length<10){alert("Confira o WhatsApp com DDD.");return}
+ var k=+$("p").value;if(k<0){L.push(x);k=L.length-1}else L[k]=x;save();opts(k);
+ var url=new URL("compras.html",location.href).href+"#l="+encodeURIComponent(JSON.stringify({n:x.n,i:x.i.split("\n").map(function(t){return t.trim()}).filter(Boolean)}));
+ var w=x.w.length<=11?"55"+x.w:x.w;location.href="https://wa.me/"+w+"?text="+encodeURIComponent("Oi, "+x.n+"! Sua lista de compras está aqui:\n"+url)};
+$("del").onclick=function(){var k=+$("p").value;if(k>=0&&confirm("Apagar este paciente?")){L.splice(k,1);save();opts(-1)}};
+opts(-1);})();</script></body></html>
