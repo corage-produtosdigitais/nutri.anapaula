@@ -39,8 +39,8 @@ footer{margin-top:auto;padding-top:24px;text-align:center;font-size:15px;color:v
 <p class="top">Dra. Ana Paula · Nutricionista</p>
 <h1>IAsmin, assistente virtual da Dra. Ana</h1>
 <p class="sub">Oi! Que bom ter você aqui. Me conta: o que você procura hoje?</p><div id="q"></div>
-<label for="tx" style="margin-top:16px">Ou escreva com suas palavras</label><input id="tx" placeholder="Ex.: tem uma dica pra mim?"><button class="btn" id="ok" type="button">Perguntar</button><div id="r" role="status"></div>
-<p class="aviso">Respostas prontas de orientação geral. Não substitui consulta com nutricionista.</p>
+<label for="tx" style="margin-top:16px">Ou escreva com suas palavras</label><input id="tx" placeholder="Ex.: tem uma dica pra mim?"><button class="btn" id="ok" type="button">Perguntar</button><button class="btn" id="mic" type="button" style="background:#2F5D54">Falar com a IAsmin</button><label class="chk" style="margin-top:10px"><input type="checkbox" id="vz" checked><span>Ouvir as respostas</span></label><p id="st" class="sub" role="status"></p><div id="r" role="status"></div>
+<p class="aviso">Respostas prontas de orientação geral. Na conversa por voz, o áudio é processado pelo serviço do seu celular ou navegador. Não substitui consulta com nutricionista.</p>
 <footer>Corage produtos digitais, direitos reservados.<br>Desenvolvido por @eve.imagememarca<br>Nutrindo Vidas</footer></main><script src="festa.js"></script><script>(function(){
 var $=function(i){return document.getElementById(i)},n=0;
 var DICAS=["Deixe uma garrafa de água à vista e comece o dia com um copo.","Coloque pelo menos duas cores de vegetais no prato do almoço.","Antes de ir ao mercado, faça uma lista. Ela evita compra por impulso.","Deixe uma fruta lavada e pronta para a hora do lanche.","Tente fazer uma refeição hoje sem tela, mastigando com calma."];
@@ -57,7 +57,17 @@ saude:["Obrigada por me contar. Sobre sintomas, doenças, remédios ou gestaçã
 outro:["Ainda não sei responder isso, e prefiro não inventar.","A Dra. responde você direitinho.","Enviar para a Dra.",""]};
 var B=[["Quero uma dica","dica"],["Não sei por onde começar","inicio"],["Quero emagrecer","peso"],["Quero um cardápio para mim","cardapio"],["Quanto custa a consulta?","preco"],["Vou pensar","pensar"],["Quero marcar consulta","marcar"]];
 var P=[["saude",/\bdor|diabet|press[aã]o|gr[aá]vid|gesta|amament|rem[eé]dio|alergi|doen|colesterol|intestin|enjoo|desmai|tontura|exame/],["caro",/caro|sem dinheiro|n[aã]o posso pagar|desconto/],["preco",/pre[cç]o|valor|quanto custa|pagamento/],["dica",/dica|de gra[cç]a|gr[aá]tis|sem pagar|conselho|o que eu fa[cç]o|me ajuda/],["marcar",/marcar|agendar|consulta|hor[aá]rio/],["cardapio",/card[aá]pio|dieta|plano|o que comer/],["peso",/emagre|peso|barriga|engord|massa/],["pensar",/pensar|depois|talvez/],["inicio",/come[cç]ar|\boi\b|\bol[aá]/]];
-function mostra(k,t){var x=k==="dica"?dica():R[k],msg=x[3]||("Oi, Dra.! "+t),r=$("r");r.innerHTML='<div class="card" style="margin-top:16px"><p></p><p style="margin:0"></p><a class="btn" target="_blank" rel="noopener"></a></div>';var p=r.querySelectorAll("p"),a=r.querySelector("a");p[0].textContent=x[0];p[1].textContent=x[1];a.textContent=x[2];a.href="https://wa.me/5511970547136?text="+encodeURIComponent(msg);r.scrollIntoView({behavior:"smooth",block:"center"})}
+function mostra(k,t){var x=k==="dica"?dica():R[k],msg=x[3]||("Oi, Dra.! "+t),r=$("r");r.innerHTML='<div class="card" style="margin-top:16px"><p></p><p style="margin:0"></p><a class="btn" target="_blank" rel="noopener"></a></div>';var p=r.querySelectorAll("p"),a=r.querySelector("a");p[0].textContent=x[0];p[1].textContent=x[1];a.textContent=x[2];a.href="https://wa.me/5511970547136?text="+encodeURIComponent(msg);r.scrollIntoView({behavior:"smooth",block:"center"});fala(x[0]+" "+x[1])}
+var S=window.speechSynthesis,Rec=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null;
+function fala(t){if(!S||!$("vz").checked)return;S.cancel();var u=new SpeechSynthesisUtterance(t.replace(/Dra\./g,"doutora"));u.lang="pt-BR";var v=S.getVoices().filter(function(v){return/pt.BR/i.test(v.lang)});var f=v.filter(function(v){return/luciana|francisca|maria|female|google/i.test(v.name)})[0]||v[0];if(f)u.voice=f;u.rate=1;u.pitch=1.05;S.speak(u)}
+$("vz").onchange=function(){if(S&&!this.checked)S.cancel()};
+var DIT="Toque no campo acima e use o microfone do teclado.";
+$("mic").onclick=function(){if(!Rec){$("st").textContent=DIT;$("tx").focus();return}if(rec){rec.stop();return}if(S)S.cancel();
+ rec=new Rec();rec.lang="pt-BR";rec.interimResults=false;$("st").textContent="Estou ouvindo...";$("mic").textContent="Parar";
+ rec.onresult=function(e){$("tx").value=e.results[0][0].transcript;$("st").textContent="";perg()};
+ rec.onerror=function(){$("st").textContent="Não consegui ouvir. "+DIT};
+ rec.onend=function(){rec=null;$("mic").textContent="Falar com a IAsmin";if($("st").textContent==="Estou ouvindo...")$("st").textContent="Não ouvi nada. Tente de novo."};
+ try{rec.start()}catch(e){rec=null;$("mic").textContent="Falar com a IAsmin";$("st").textContent=DIT}};
 B.forEach(function(x){var b=document.createElement("button");b.type="button";b.className="btn sec";b.textContent=x[0];b.onclick=function(){mostra(x[1],x[0])};$("q").appendChild(b)});
 function perg(){var t=$("tx").value.trim();if(!t)return;var l=t.toLowerCase(),k="outro";for(var i=0;i<P.length;i++)if(P[i][1].test(l)){k=P[i][0];break}mostra(k,t)}
 $("ok").onclick=perg;$("tx").onkeydown=function(e){if(e.key==="Enter")perg()};
