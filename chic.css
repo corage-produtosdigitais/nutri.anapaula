@@ -14,12 +14,12 @@ summary{font-family:Georgia,serif;font-weight:400!important}
 #pt{stroke-width:1}#pt>circle{stroke:#C9A96A;stroke-width:1.5}
 #roda text{font-family:Georgia,serif;font-weight:400}
 /* laranja queimado e verde da marca */
-.ic circle,.ic ellipse,.ic [transform] path,.gr a:nth-child(n) .ic circle{stroke:#B9581C!important}
+.ic circle,.ic ellipse,.ic [transform] path{stroke:#B9581C!important}
 .hero{border-color:#B9581C;box-shadow:inset 0 0 0 5px #FFFDFA,inset 0 0 0 6px #2F5D54}
 .hero .foto{border:2px solid #B9581C}
 .gr a:nth-child(1),.gr a:nth-child(4){background:#B9581C!important;border-color:#B9581C!important;color:#FFFDFA}
 .gr a:nth-child(2),.gr a:nth-child(3){background:#2F5D54!important;border-color:#2F5D54!important;color:#FFFDFA}
-.gr a:nth-child(n) .ic,.gr a:nth-child(n) .ic *{stroke:#FFFDFA!important}
+.gr a:nth-child(n) .ic,.gr a:nth-child(n) .ic *,.gr a:nth-child(n) .ic circle,.gr a:nth-child(n) .ic ellipse,.gr a:nth-child(n) .ic [transform] path{stroke:#FFFDFA!important}
 #al svg *,#pt svg *{stroke:#2F5D54!important}
 #al svg circle,#al svg ellipse,#pt svg circle,#pt svg ellipse{stroke:#B9581C!important}
 #al button.on{border-color:#B9581C;background:#FBE6D2}
