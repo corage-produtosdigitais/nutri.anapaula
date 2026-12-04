@@ -4,7 +4,7 @@ function vai(){
  var inicio=/(\/|index\.html)$/.test(location.pathname);
  if(!/painel\.html$/.test(location.pathname)){
   var a=document.createElement("a");a.href="painel.html";a.textContent="Área da Dra.";
-  a.style.cssText="position:absolute;top:10px;"+(inicio?"left":"right")+":14px;z-index:10000;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:#2F5D54;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none";
+  a.style.cssText="position:absolute;top:10px;left:14px;z-index:10000;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:#2F5D54;color:#fff;font:600 15px system-ui,sans-serif;text-decoration:none";
   document.body.appendChild(a);
   var m=document.querySelector("main");if(m&&!inicio)m.style.paddingTop="62px";
  }
