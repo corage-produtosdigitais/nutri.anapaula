@@ -1,0 +1,16 @@
+/* acabamento elegante */
+.ic,.ic *{fill:none!important;stroke:#8C6B3F!important;stroke-width:.9}
+.ic [transform]{stroke-width:.9}
+.btn{border-radius:99px!important;font-weight:500;letter-spacing:.02em}
+.hero{background:#FFFDFA!important;border:1px solid #C9A96A;border-radius:200px 200px 18px 18px!important;box-shadow:inset 0 0 0 5px #FFFDFA,inset 0 0 0 6px #E8D8B4}
+.hero .foto{animation:none;border:1px solid #C9A96A;padding:4px;box-shadow:none}
+.hero h1{font-style:normal;font-size:27px}
+.gr a,.gr a:nth-child(n){background:#FFFDFA!important;border:1px solid #D9C29A!important;border-radius:14px!important;font:400 18px Georgia,serif!important;color:#3A2A22}
+.gr a .ic{width:46px!important;height:46px!important}
+.mais,.card,.chk,.mc{border:1px solid #E3D3B4!important;border-radius:14px!important;background:#FFFDFA}
+summary{font-family:Georgia,serif;font-weight:400!important}
+#al button{border:1px solid #E3D3B4;border-radius:14px}#al button.on{border-color:#8C6B3F;background:#F4ECDC}
+#al svg *,#pt svg *{fill:none!important;stroke:#6F5330!important;stroke-width:1}
+#pt{stroke-width:1}#pt>circle{stroke:#C9A96A;stroke-width:1.5}
+#roda path{filter:saturate(.45) brightness(.95)}
+#roda text{font-family:Georgia,serif;font-weight:400}
