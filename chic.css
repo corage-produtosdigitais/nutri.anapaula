@@ -1,5 +1,5 @@
 /* acabamento elegante */
-.ic,.ic *{fill:none!important;stroke:#8C6B3F!important;stroke-width:.9}
+.ic,.ic *{fill:none!important;stroke:#2F5D54!important;stroke-width:1.1}
 .ic [transform]{stroke-width:.9}
 .btn{border-radius:99px!important;font-weight:500;letter-spacing:.02em}
 .hero{background:#FFFDFA!important;border:1px solid #C9A96A;border-radius:200px 200px 18px 18px!important;box-shadow:inset 0 0 0 5px #FFFDFA,inset 0 0 0 6px #E8D8B4}
@@ -12,5 +12,15 @@ summary{font-family:Georgia,serif;font-weight:400!important}
 #al button{border:1px solid #E3D3B4;border-radius:14px}#al button.on{border-color:#8C6B3F;background:#F4ECDC}
 #al svg *,#pt svg *{fill:none!important;stroke:#6F5330!important;stroke-width:1}
 #pt{stroke-width:1}#pt>circle{stroke:#C9A96A;stroke-width:1.5}
-#roda path{filter:saturate(.45) brightness(.95)}
 #roda text{font-family:Georgia,serif;font-weight:400}
+/* laranja queimado e verde da marca */
+.ic circle,.ic ellipse,.ic [transform] path,.gr a:nth-child(n) .ic circle{stroke:#B9581C!important}
+.hero{border-color:#B9581C;box-shadow:inset 0 0 0 5px #FFFDFA,inset 0 0 0 6px #2F5D54}
+.hero .foto{border:2px solid #B9581C}
+.gr a:nth-child(1),.gr a:nth-child(4){background:#B9581C!important;border-color:#B9581C!important;color:#FFFDFA}
+.gr a:nth-child(2),.gr a:nth-child(3){background:#2F5D54!important;border-color:#2F5D54!important;color:#FFFDFA}
+.gr a:nth-child(n) .ic,.gr a:nth-child(n) .ic *{stroke:#FFFDFA!important}
+#al svg *,#pt svg *{stroke:#2F5D54!important}
+#al svg circle,#al svg ellipse,#pt svg circle,#pt svg ellipse{stroke:#B9581C!important}
+#al button.on{border-color:#B9581C;background:#FBE6D2}
+#pt>circle{stroke:#B9581C;stroke-width:2.5}
