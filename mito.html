@@ -43,4 +43,4 @@ footer{margin-top:auto;padding-top:24px;text-align:center;font-size:15px;color:v
 function m(){if(i>=Q.length){q.innerHTML='<div class="card"><p class="big">'+p+' de '+Q.length+'</p><p>Você acertou!</p></div><button class="btn" id="n">Jogar de novo</button><a class="btn sec" href="jogos.html">Outros jogos</a>';festa("Fim de jogo! 🎉");document.getElementById("n").onclick=function(){i=p=0;m()};return}
  q.innerHTML='<p class="sub">'+(i+1)+' de '+Q.length+'</p><div class="card"><h2 style="margin:0">'+Q[i][0]+'</h2></div><button class="btn" data-v="1">Verdade</button><button class="btn sec" data-v="0">Mito</button>';
  q.querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){var ok=+b.dataset.v===Q[i][1];if(ok){p++;festa("Acertou!")}q.innerHTML='<div class="card"><h2 style="margin-top:0">'+(ok?"Acertou!":"Quase!")+'</h2><p>É <b>'+(Q[i][1]?"verdade":"mito")+'</b>. '+Q[i][2]+'</p></div><button class="btn" id="n">Próxima</button>';document.getElementById("n").onclick=function(){i++;m()}}})}
-m();})();</script></body></html>
+m();})();</script><script src="som.js"></script></body></html>

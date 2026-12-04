@@ -55,4 +55,4 @@ function toca(g){var k=g.getAttribute("data-k");if(!ordem){m.querySelectorAll(".
  g.classList.add("visto");i++;if(i<ordem.length){festa("Acertou!");pede()}else{festa("Mesa montada! 🎉");info.innerHTML="<b>Mesa montada!</b> Agora é só comer com calma.";ordem=null;m.classList.remove("jogo");document.getElementById("jg").textContent="Jogar de novo"}}
 m.addEventListener("click",function(e){var g=e.target.closest(".pc");if(g)toca(g)});
 m.addEventListener("keydown",function(e){if(e.key==="Enter"){var g=e.target.closest(".pc");if(g)toca(g)}});
-document.getElementById("jg").onclick=function(){ordem=Object.keys(P).sort(function(){return Math.random()-.5});i=0;m.classList.add("jogo");m.querySelectorAll(".pc").forEach(function(x){x.classList.remove("on","visto")});pede();m.scrollIntoView({behavior:"smooth"})};})();</script></body></html>
+document.getElementById("jg").onclick=function(){ordem=Object.keys(P).sort(function(){return Math.random()-.5});i=0;m.classList.add("jogo");m.querySelectorAll(".pc").forEach(function(x){x.classList.remove("on","visto")});pede();m.scrollIntoView({behavior:"smooth"})};})();</script><script src="som.js"></script></body></html>

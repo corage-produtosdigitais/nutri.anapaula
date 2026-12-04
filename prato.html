@@ -47,4 +47,4 @@ function draw(){document.getElementById("no").innerHTML=S.map(function(i,k){retu
  var falta=Object.keys(N).filter(function(g){return !S.some(function(i){return A[i][2]===g})});
  document.getElementById("st").innerHTML=falta.length?"Falta: <b>"+falta.map(function(g){return N[g]}).join(", ")+"</b>":"<b>Prato completo e colorido!</b>";
  if(!falta.length&&!won)festa("Prato completo! 🎉");won=!falta.length}
-document.getElementById("z").onclick=function(){S=[];draw()};draw();})();</script></body></html>
+document.getElementById("z").onclick=function(){S=[];draw()};draw();})();</script><script src="som.js"></script></body></html>
