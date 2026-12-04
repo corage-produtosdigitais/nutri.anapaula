@@ -62,7 +62,7 @@ var S=window.speechSynthesis,Rec=window.SpeechRecognition||window.webkitSpeechRe
 function fala(t){if(!S||!$("vz").checked)return;S.cancel();var u=new SpeechSynthesisUtterance(t.replace(/Dra\./g,"doutora"));u.lang="pt-BR";var v=S.getVoices().filter(function(v){return/pt.BR/i.test(v.lang)});var f=v.filter(function(v){return/luciana|francisca|maria|female|google/i.test(v.name)})[0]||v[0];if(f)u.voice=f;u.rate=1;u.pitch=1.05;S.speak(u)}
 $("vz").onchange=function(){if(S&&!this.checked)S.cancel()};
 var DIT="Toque no campo acima e use o microfone do teclado.";
-$("mic").onclick=function(){if(!Rec){$("st").textContent=DIT;$("tx").focus();return}if(rec){rec.stop();return}if(S)S.cancel();
+$("mic").onclick=function(){if(!Rec){$("st").textContent=DIT;$("tx").focus();return}if(rec){rec.stop();return}if(S){S.cancel();if($("vz").checked)S.speak(new SpeechSynthesisUtterance(" "))}
  rec=new Rec();rec.lang="pt-BR";rec.interimResults=false;$("st").textContent="Estou ouvindo...";$("mic").textContent="Parar";
  rec.onresult=function(e){$("tx").value=e.results[0][0].transcript;$("st").textContent="";perg()};
  rec.onerror=function(){$("st").textContent="Não consegui ouvir. "+DIT};
