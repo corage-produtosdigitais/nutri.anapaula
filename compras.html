@@ -50,7 +50,7 @@ function load(){if(location.hash.indexOf("#l=")!==0)return;try{var n=JSON.parse(
  history.replaceState(null,"",location.pathname)}
 function render(){document.getElementById("ola").textContent=s.itens.length?(s.nome?"Lista de "+s.nome+". ":"")+"Marque o que já comprou.":"A lista que a Dra. Ana Paula enviar aparece aqui.";
  document.getElementById("it").innerHTML=s.itens.map(function(x,i){return '<label class="chk"><input type="checkbox" data-i="'+i+'"'+(x.ok?" checked":"")+'><span>'+esc(x.t)+'</span></label>'}).join("")}
-document.getElementById("it").onchange=function(e){s.itens[+e.target.getAttribute("data-i")].ok=e.target.checked;save();if(s.itens.every(function(x){return x.ok}))festa("Lista completa! 🎉")};
+document.getElementById("it").onchange=function(e){s.itens[+e.target.getAttribute("data-i")].ok=e.target.checked;save();if(s.itens.every(function(x){return x.ok}))festa("Lista completa!")};
 document.getElementById("add").onclick=function(){var v=document.getElementById("n").value.trim();if(!v)return;s.itens.push({t:v,ok:false});document.getElementById("n").value="";save();render()};
 document.getElementById("pd").href="https://wa.me/5511970547136?text="+encodeURIComponent("Oi, Dra. Ana Paula! Pode me enviar uma lista de compras atualizada?");
 addEventListener("hashchange",function(){load();render()});load();render();})();</script><script src="som.js"></script></body></html>

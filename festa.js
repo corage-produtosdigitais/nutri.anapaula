@@ -1,6 +1,6 @@
 // incentivo a cada prato ou tarefa concluída
 (function(){
-var F=["Muito bem! 🍊","Mais um passo! 🌿","Que orgulho de você! ✨","Você conseguiu! 👏","Cuidar de si é lindo 💚"];
+var F=["Muito bem!","Mais um passo!","Que orgulho de você!","Você conseguiu!","Cuidar de si é lindo"];
 window.festa=function(m){
  var t=document.createElement("div");t.setAttribute("role","status");t.textContent=m||F[Math.floor(Math.random()*F.length)];
  t.style.cssText="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#2F5D54;color:#fff;padding:14px 22px;border-radius:99px;font:600 18px system-ui,sans-serif;z-index:9998;white-space:nowrap;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.2)";

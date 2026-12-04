@@ -84,14 +84,14 @@ function render(){
  document.getElementById("dia").textContent=cap(dt2.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"}));
  var it="";for(var h=0;h<HAB.length;h++)it+='<label class="chk"><input type="checkbox" data-h="'+h+'"'+(fez(sel,h)?" checked":"")+'><span>'+HAB[h]+'</span></label>';
  document.getElementById("itens").innerHTML=it;
- document.getElementById("festa").innerHTML=totalDia(sel)===HAB.length?'<div class="festa"><h3>Parabéns! 🍊</h3><p style="margin:0">Você concluiu o dia '+dt2.getDate()+'. Que orgulho de você! Cada gesto de hoje faz bem para o seu amanhã.</p></div>':"";
+ document.getElementById("festa").innerHTML=totalDia(sel)===HAB.length?'<div class="festa"><h3>Parabéns!</h3><p style="margin:0">Você concluiu o dia '+dt2.getDate()+'. Que orgulho de você! Cada gesto de hoje faz bem para o seu amanhã.</p></div>':"";
  var max=7*HAB.length,pct=Math.round(tot/max*100);
  document.getElementById("barra").style.width=pct+"%";
  var m=tot===0?"Comece com um gesto só. Já vale.":tot<max/2?"Muito bem! Cada gesto conta.":tot<max?"Você está no caminho. Continue com leveza.":"Desafio concluído! Que orgulho de você.";
  document.getElementById("msg").innerHTML="<b>"+dias+" de 7 dias</b> concluídos ("+tot+" de "+max+" gestos). "+m;
  var pr=document.getElementById("premio"),f=document.getElementById("fim");
  if(dias===7){var l2="https://wa.me/"+CONFIG.whats+"?text="+encodeURIComponent("Oi, "+CONFIG.nutri+"! Concluí o desafio de 7 dias e quero o meu desconto: "+CONFIG.premio+".");
-  pr.innerHTML='<div class="premio"><h3>Você concluiu o desafio! 🎉</h3><p>Como presente, você ganhou <b>'+CONFIG.premio+'</b>.</p><a class="btn" style="background:#E08A3C" href="'+l2+'">Quero o meu presente</a></div>';f.innerHTML=""}
+  pr.innerHTML='<div class="premio"><h3>Você concluiu o desafio!</h3><p>Como presente, você ganhou <b>'+CONFIG.premio+'</b>.</p><a class="btn" style="background:#E08A3C" href="'+l2+'">Quero o meu presente</a></div>';f.innerHTML=""}
  else{pr.innerHTML="";
   if(tot>0){var link="https://wa.me/"+CONFIG.whats+"?text="+encodeURIComponent("Oi, "+CONFIG.nutri+"! Fiz "+tot+" de "+max+" gestos do desafio de 7 dias e quero conversar.");
    f.innerHTML='<a class="btn" href="'+link+'">Contar para a '+CONFIG.nutri+'</a>'}else f.innerHTML=""}
