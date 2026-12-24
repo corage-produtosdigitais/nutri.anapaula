@@ -21,7 +21,7 @@ function pio(t,hz){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.s
 function passaro(){clearTimeout(timer);timer=setTimeout(function(){if(on&&!document.hidden&&ctx.state==="running"){var t=ctx.currentTime,h=950+Math.random()*350,q=2+Math.floor(Math.random()*3);for(var i=0;i<q;i++)pio(t+i*.34,h+i*40)}passaro()},4000+Math.random()*6000)}
 var b=document.createElement("button");b.type="button";
 b.style.cssText="position:absolute;top:12px;right:12px;z-index:50;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid #E6D6CA;background:rgba(255,255,255,.9);color:#2F5D54;font:600 15px system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px";
-function txt(){b.innerHTML='<svg class="ic" width="22" height="22" viewBox="0 0 40 40" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h6l8-7v22l-8-7H7Z" fill="#FBE6D2" stroke="#2F5D54"/><path d="M26 15q4 5 0 10M30 11q8 9 0 18" fill="none" stroke="#2F5D54"/></svg>'+(on?"Música":"Ligar som");b.setAttribute("aria-pressed",on)}
+function txt(){b.innerHTML='<svg class="ic" width="22" height="22" viewBox="0 0 40 40" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16h6l8-7v22l-8-7H7Z" fill="#FBE6D2" stroke="#2F5D54"/><path d="M26 15q4 5 0 10M30 11q8 9 0 18" fill="none" stroke="#2F5D54"/></svg>'+(on?"Música":"Ligar som");b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"Desligar som":"Ligar som")}
 b.onclick=function(e){e.stopPropagation();on=!on;try{localStorage.setItem(K,on?"1":"0")}catch(x){}if(on)liga();else if(ctx)ctx.suspend();txt()};
 txt();document.body.appendChild(b);
 // o navegador só libera o som depois de um toque
